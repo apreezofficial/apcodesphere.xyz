@@ -62,7 +62,7 @@ export default function MyXyzs() {
     {
       domain: 'devdrawer.xyz',
       title: 'devdrawer',
-      description: 'A hackathon project: 54 free developer tools in one place, like a JSON formatter, regex tester, UUID and hash generators, JWT decoder, Base64, and QR codes. Open source and 100% in your browser. It won 1st place at the Hacktoberfest Hack Day.',
+      description: '54 free developer tools in one place. Won 1st place at a hackathon.',
       url: 'https://devdrawer.xyz',
     },
     {
