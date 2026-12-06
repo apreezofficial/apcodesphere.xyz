@@ -76,15 +76,6 @@ export default function MyXyzs() {
         ))}
       </div>
 
-      <section className="mt-12 pt-8 border-t border-gray-300 dark:border-gray-700">
-        <h2 className="text-xl font-semibold mb-4">The Story</h2>
-        <p className="text-gray-600 dark:text-gray-400 mb-4">
-          These .xyz projects are my creative outlet. While my main portfolio showcases professional work, these domains represent the fun side of building—where I can experiment without the pressure of it needing to be "serious" or "impressive."
-        </p>
-        <p className="text-gray-600 dark:text-gray-400">
-          They're reminders that building things doesn't always have to have a grand purpose. Sometimes the best projects are just about having fun, making something absurd, or exploring ideas that are too unconventional for traditional portfolios.
-        </p>
-      </section>
     </main>
   );
 }
