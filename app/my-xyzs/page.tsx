@@ -5,25 +5,25 @@ export default function MyXyzs() {
     {
       domain: 'apcodesphere.xyz',
       title: 'apcodesphere',
-      description: 'A seriously polished portfolio... except it wasn\'t built to be serious. It\'s a fun project that looks like a professional portfolio but was created purely for the enjoyment of building something that looks legitimate.',
+      description: 'I always loved a PDF portfolio, and here it is.',
       url: 'https://apcodesphere.xyz',
     },
     {
       domain: 'uselesssass.xyz',
       title: 'Useless Sass',
-      description: 'A hilariously useless site that does one thing and one thing only: tells you the time. That\'s it. Pure minimalism meets the absurd.',
+      description: 'Check this out first. Not saying anything.',
       url: 'https://uselesssass.xyz',
     },
     {
       domain: 'iwasadev.xyz',
       title: 'I Was a Dev',
-      description: 'A manifesto of sorts. I suddenly felt the urge to leave the development aspect of tech, and this is where I aim to drag people to go with me. A project about stepping away and finding meaning beyond code.',
+      description: 'If you plan on leaving tech, don\'t do anything else but say it here.',
       url: 'https://iwasadev.xyz',
     },
     {
       domain: 'apval.xyz',
       title: 'apVal',
-      description: 'A Valentine\'s Day project for sending love letters, music cards, and heartfelt messages. Built just for the fun of it around the time I fell in love with Next.js. A playful exploration of what web development could be when romance meets code.',
+      description: 'For lovers, not single folks like you. Used on Valentine\'s Day.',
       url: 'https://apval.xyz',
     },
     {
