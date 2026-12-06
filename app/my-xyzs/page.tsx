@@ -7,6 +7,16 @@ const subdomains = [
     description: 'Open source, fully offline AI. An SDK is available too.',
   },
   {
+    domain: 'drer.apcodesphere.xyz',
+    url: 'https://drer.apcodesphere.xyz',
+    description: 'An open-source agentic OS and desktop assistant.',
+  },
+  {
+    domain: 'autchat.apcodesphere.xyz',
+    url: 'https://autchat.apcodesphere.xyz',
+    description: 'Built for a hackathon.',
+  },
+  {
     domain: 'spoweb.apcodesphere.xyz',
     url: 'https://spoweb.apcodesphere.xyz',
     description: 'A live Spotify now-playing widget for websites.',
@@ -14,12 +24,12 @@ const subdomains = [
   {
     domain: 'aidetector.apcodesphere.xyz',
     url: 'https://aidetector.apcodesphere.xyz',
-    description: 'An AI detector.',
+    description: 'Checks a file or image to see if it was AI-generated, using watermarks and metadata.',
   },
   {
     domain: 'ui.apcodesphere.xyz',
     url: 'https://ui.apcodesphere.xyz',
-    description: 'UI components.',
+    description: 'My personal UI components library.',
   },
 ];
 
