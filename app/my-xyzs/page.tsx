@@ -1,5 +1,28 @@
 import Link from 'next/link';
 
+const subdomains = [
+  {
+    domain: 'zeroth.apcodesphere.xyz',
+    url: 'https://zeroth.apcodesphere.xyz',
+    description: 'Open source, fully offline AI. An SDK is available too.',
+  },
+  {
+    domain: 'spoweb.apcodesphere.xyz',
+    url: 'https://spoweb.apcodesphere.xyz',
+    description: 'A live Spotify now-playing widget for websites.',
+  },
+  {
+    domain: 'aidetector.apcodesphere.xyz',
+    url: 'https://aidetector.apcodesphere.xyz',
+    description: 'An AI detector.',
+  },
+  {
+    domain: 'ui.apcodesphere.xyz',
+    url: 'https://ui.apcodesphere.xyz',
+    description: 'UI components.',
+  },
+];
+
 export default function MyXyzs() {
   const projects = [
     {
@@ -76,6 +99,27 @@ export default function MyXyzs() {
         ))}
       </div>
 
+      <section className="mt-16">
+        <h2 className="text-xl font-semibold mb-2">Sub xyz's</h2>
+        <p className="text-gray-600 dark:text-gray-400 mb-8">
+          These are subdomains of apcodesphere.xyz. They were too good to be left alone on a Vercel link, so they got a subdomain.
+        </p>
+        <div className="space-y-8">
+          {subdomains.map((item) => (
+            <div key={item.domain} className="border-l-4 border-blue-600 pl-6 py-2">
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-lg font-semibold text-blue-600 hover:underline dark:text-blue-400"
+              >
+                {item.domain}
+              </a>
+              <p className="text-gray-600 dark:text-gray-400 mt-2">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }
