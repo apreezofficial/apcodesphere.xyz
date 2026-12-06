@@ -26,6 +26,24 @@ export default function MyXyzs() {
       description: 'A Valentine\'s Day project for sending love letters, music cards, and heartfelt messages. Built just for the fun of it around the time I fell in love with Next.js. A playful exploration of what web development could be when romance meets code.',
       url: 'https://apval.xyz',
     },
+    {
+      domain: 'devdrawer.xyz',
+      title: 'devdrawer',
+      description: 'A hackathon project: 54 free developer tools in one place, like a JSON formatter, regex tester, UUID and hash generators, JWT decoder, Base64, and QR codes. Open source and 100% in your browser. It won 1st place at the Hacktoberfest Hack Day.',
+      url: 'https://devdrawer.xyz',
+    },
+    {
+      domain: 'akarastartup.xyz',
+      title: 'Akara Startup',
+      description: 'Did this out of fun to praise our president, ironically.',
+      url: 'https://akarastartup.xyz',
+    },
+    {
+      domain: 'apcollection.xyz',
+      title: 'apCollection',
+      description: 'When I leave tech, I might end up selling stuff. This is already in place for that.',
+      url: 'https://apcollection.xyz',
+    },
   ];
 
   return (
