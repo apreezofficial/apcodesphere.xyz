@@ -22,7 +22,7 @@ body {
   background:
     repeating-linear-gradient(to bottom, transparent 0 31px, rgba(90, 120, 170, 0.22) 31px 32px),
     linear-gradient(to right, transparent 36px, rgba(200, 70, 70, 0.35) 36px 37px, transparent 37px),
-    #f7f1e1;
+    var(--page-bg, #f7f1e1);
   background-blend-mode: multiply;
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05), 0 10px 22px -8px rgba(60, 40, 10, 0.35), 0 0 0 1px rgba(90, 70, 40, 0.18);
   transform: rotate(-0.3deg);
@@ -52,4 +52,76 @@ body {
 
 @media (max-width: 600px) {
   .paper-sheet { margin: 16px 12px 40px; padding: 40px 22px 48px; }
+}
+
+/* Plain mode (turned on with the T button): normal page, no paper effects. */
+html[data-mode="plain"] body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #111827;
+  background: var(--page-bg, #ffffff);
+}
+html[data-mode="plain"] .paper-sheet {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+  background: none;
+  box-shadow: none;
+  clip-path: none;
+  transform: none;
+}
+html[data-mode="plain"] .paper-sheet::before,
+html[data-mode="plain"] .paper-tape { display: none; }
+html[data-mode="plain"] .paper-sheet h1,
+html[data-mode="plain"] .paper-sheet h2,
+html[data-mode="plain"] .paper-sheet h3,
+html[data-mode="plain"] .paper-title,
+html[data-mode="plain"] .paper-item,
+html[data-mode="plain"] .paper-section-title { transform: none; }
+html[data-mode="plain"] .paper-sheet a { color: #2563eb; }
+html[data-mode="plain"] .paper-sheet p,
+html[data-mode="plain"] .paper-sheet li { color: #374151; }
+html[data-mode="plain"] .paper-sheet h1,
+html[data-mode="plain"] .paper-sheet h2,
+html[data-mode="plain"] .paper-sheet h3 { color: #111827; }
+html[data-mode="plain"] .paper-sheet .text-gray-600 { color: #4b5563; }
+
+/* Floating controls: support icon on top, then T, then the colour picker. */
+.dock {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.dock-support { display: block; padding: 4px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); background: #fffdf5; }
+.dock-support img { display: block; width: 48px; height: 48px; border-radius: 999px; }
+.dock-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 2px solid #2a2418;
+  background: #fffdf5;
+  color: #2a2418;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 18px;
+  overflow: hidden;
+}
+.dock-text { font: 700 20px system-ui, -apple-system, sans-serif; padding: 0; }
+.dock-btn[aria-pressed="true"] { background: #2a2418; color: #fffdf5; }
+.dock-btn input[type="color"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
 }

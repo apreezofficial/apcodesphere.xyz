@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Caveat } from "next/font/google";
 import "./globals.css";
+import ThemeDock from "@/components/ThemeDock";
 
 const hand = Caveat({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-hand" });
 
@@ -28,20 +29,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        {/* Apply the saved theme before first paint so there is no flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem('ap-mode')==='plain'){document.documentElement.dataset.mode='plain'}var c=localStorage.getItem('ap-page-bg');if(c){document.documentElement.style.setProperty('--page-bg',c)}}catch(e){}`,
+          }}
+        />
+      </head>
       <body className={hand.variable}>
         <div className="paper-sheet">{children}</div>
-        <a
-          href="https://myhappr.com/apcodesphere"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="fixed bottom-6 right-6 p-3 rounded-full shadow-lg z-50"
-        >
-          <img
-            src="https://myhappr.com/icons/myhappr-icon-transparent.png"
-            alt="Support Me"
-            className="w-14 h-14"
-          />
-        </a>
+        <ThemeDock />
       </body>
     </html>
   );
