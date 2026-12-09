@@ -15,11 +15,6 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Precious Adedokun",
     description: "Portfolio of Precious Adedokun",
-    images: [
-      {
-        url: "https://apcodesphere.xyz/image.png",
-      },
-    ],
   },
 };
 
