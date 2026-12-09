@@ -113,8 +113,24 @@ html[data-mode="plain"] .paper-sheet .text-gray-600 { color: #4b5563; }
   font-size: 18px;
   overflow: hidden;
 }
-.dock-text { font: 700 20px system-ui, -apple-system, sans-serif; padding: 0; }
+.dock-btn { cursor: pointer; padding: 0; }
+.dock-btn:hover { transform: translateY(-1px); }
 .dock-btn[aria-pressed="true"] { background: #2a2418; color: #fffdf5; }
+.dock-picker { position: relative; display: flex; align-items: center; }
+.dock-hex {
+  position: absolute;
+  right: 54px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #2a2418;
+  color: #fffdf5;
+  font: 600 13px ui-monospace, Menlo, monospace;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
 .dock-btn input[type="color"] {
   position: absolute;
   inset: 0;
