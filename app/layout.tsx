@@ -7,6 +7,7 @@ import EdgeHints from "@/components/EdgeHints";
 const hand = Caveat({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-hand" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://apcodesphere.xyz"),
   title: "Precious Adedokun",
   description: "Portfolio of Precious Adedokun",
   icons: {
