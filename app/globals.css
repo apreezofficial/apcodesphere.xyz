@@ -141,3 +141,34 @@ html[data-mode="plain"] .paper-sheet .text-gray-600 { color: #4b5563; }
   border: 0;
   padding: 0;
 }
+
+/* Edge hints: hover a screen edge to read a short note. */
+.edge-spot { position: fixed; z-index: 40; outline: none; }
+.edge-top { top: 0; left: 0; right: 0; height: 36px; }
+.edge-bottom { bottom: 0; left: 0; right: 0; height: 30px; }
+.edge-left { left: 0; width: 30px; height: 110px; }
+.edge-right { right: 0; width: 30px; height: 110px; }
+.edge-tip {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  width: max-content;
+  max-width: 300px;
+  padding: 10px 14px;
+  background: #fffdf5;
+  color: #2a2418;
+  border: 1.5px solid #2a2418;
+  border-radius: 6px 14px 8px 12px;
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.3);
+  font: 600 20px/1.25 var(--font-hand), cursive;
+}
+.edge-spot:hover .edge-tip,
+.edge-spot:focus .edge-tip { opacity: 1; }
+.edge-top .edge-tip { top: 46px; left: 50%; transform: translateX(-50%) rotate(-1deg); }
+.edge-bottom .edge-tip { bottom: 44px; left: 50%; transform: translateX(-50%) rotate(1deg); }
+.edge-left .edge-tip { left: 44px; top: 50%; transform: translateY(-50%) rotate(-1.5deg); }
+.edge-right .edge-tip { right: 44px; top: 50%; transform: translateY(-50%) rotate(1.5deg); }
+@media (hover: none) {
+  .edge-spot { display: none; }
+}

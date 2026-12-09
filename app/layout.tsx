@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Caveat } from "next/font/google";
 import "./globals.css";
 import ThemeDock from "@/components/ThemeDock";
+import EdgeHints from "@/components/EdgeHints";
 
 const hand = Caveat({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-hand" });
 
@@ -40,6 +41,7 @@ export default function RootLayout({
       <body className={hand.variable}>
         <div className="paper-sheet">{children}</div>
         <ThemeDock />
+        <EdgeHints />
       </body>
     </html>
   );
