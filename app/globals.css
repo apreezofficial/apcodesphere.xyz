@@ -172,3 +172,25 @@ html[data-mode="plain"] .paper-sheet .text-gray-600 { color: #4b5563; }
 @media (hover: none) {
   .edge-spot { display: none; }
 }
+
+/* Background particles: Dribbble shots drifting behind the page. */
+.particles { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.particle {
+  position: absolute;
+  height: auto;
+  border-radius: 14px;
+  opacity: 0.22;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.35);
+  animation-name: drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+@keyframes drift {
+  from { margin-top: -10px; margin-left: -6px; }
+  to { margin-top: 14px; margin-left: 8px; }
+}
+html[data-mode="plain"] .particles { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .particle { animation: none; }
+}
