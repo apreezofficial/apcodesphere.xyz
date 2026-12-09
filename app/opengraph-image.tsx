@@ -10,7 +10,7 @@ export const contentType = 'image/png';
 const links = ['About Me', 'Experience', 'Few of My Works', 'Bucket Lists', 'Uses', "My .xyz's"];
 const connect = ['GitHub', 'YouTube', 'Proforms'];
 const LINE_GAP = 32;
-const LINE_COUNT = 46;
+const LINE_COUNT = 43;
 
 /** Share image: the main page as a portrait sheet, with the track playing right now. */
 export default async function OpengraphImage() {
