@@ -1,4 +1,6 @@
 import { ImageResponse } from 'next/og';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { getNowPlaying } from '@/lib/spotify';
 
 export const dynamic = 'force-dynamic'; // fetch live, never a stale track
@@ -12,7 +14,19 @@ const connect = ['GitHub', 'YouTube', 'Proforms'];
 const LINE_GAP = 32;
 const LINE_COUNT = 43;
 
-/** Share image: the main page as a portrait sheet, with the track playing right now. */
+async function loadFonts() {
+  const dir = join(process.cwd(), 'public', 'fonts');
+  const [regular, bold] = await Promise.all([
+    readFile(join(dir, 'caveat-400.woff')),
+    readFile(join(dir, 'caveat-700.woff')),
+  ]);
+  return [
+    { name: 'Caveat', data: regular, weight: 400 as const, style: 'normal' as const },
+    { name: 'Caveat', data: bold, weight: 700 as const, style: 'normal' as const },
+  ];
+}
+
+/** Share image: the main page as a portrait sheet in the handwriting font, with the track playing right now. */
 export default async function OpengraphImage() {
   let track: Awaited<ReturnType<typeof getNowPlaying>>['track'] = null;
   let isPlaying = false;
@@ -26,6 +40,7 @@ export default async function OpengraphImage() {
 
   const ink = '#2a2418';
   const blue = '#1f4fa3';
+  const fonts = await loadFonts();
 
   return new ImageResponse(
     (
@@ -36,7 +51,7 @@ export default async function OpengraphImage() {
           height: '100%',
           display: 'flex',
           background: '#e6dcc6',
-          fontFamily: 'sans-serif',
+          fontFamily: 'Caveat',
         }}
       >
         {/* Notebook sheet */}
@@ -69,25 +84,17 @@ export default async function OpengraphImage() {
         <div style={{ position: 'absolute', top: 64, bottom: 64, left: 124, width: 2, background: 'rgba(200,70,70,0.4)' }} />
 
         {/* Sticky note */}
-        <div
-          style={{
-            position: 'absolute',
-            top: 100,
-            left: 0,
-            right: 0,
-            display: 'flex',
-            justifyContent: 'center',
-          }}
-        >
+        <div style={{ position: 'absolute', top: 100, left: 0, right: 0, display: 'flex', justifyContent: 'center' }}>
           <div
             style={{
               display: 'flex',
               transform: 'rotate(-1deg)',
-              padding: '18px 26px',
+              padding: '18px 28px',
               background: '#fffdf5',
               border: '2px solid #2a2418',
               borderRadius: 6,
-              fontSize: 30,
+              fontSize: 40,
+              fontWeight: 700,
               color: ink,
             }}
           >
@@ -99,7 +106,7 @@ export default async function OpengraphImage() {
         <div
           style={{
             position: 'absolute',
-            top: 236,
+            top: 230,
             left: 164,
             right: 164,
             display: 'flex',
@@ -107,10 +114,10 @@ export default async function OpengraphImage() {
             color: ink,
           }}
         >
-          <div style={{ display: 'flex', fontSize: 72, fontWeight: 700, color: '#1d1a12' }}>Precious Adedokun</div>
+          <div style={{ display: 'flex', fontSize: 92, fontWeight: 700, color: '#1d1a12' }}>Precious Adedokun</div>
 
-          <div style={{ display: 'flex', marginTop: 44, fontSize: 36, fontWeight: 700, color: '#1d1a12' }}>Now Listening</div>
-          <div style={{ display: 'flex', marginTop: 8, fontSize: 26, color: '#5a5242' }}>
+          <div style={{ display: 'flex', marginTop: 34, fontSize: 48, fontWeight: 700, color: '#1d1a12' }}>Now Listening</div>
+          <div style={{ display: 'flex', marginTop: 2, fontSize: 34, color: '#5a5242' }}>
             {isPlaying ? 'Right now I am listening to' : track ? 'Last I listened to' : "I'm not listening to anything right now."}
           </div>
 
@@ -120,8 +127,8 @@ export default async function OpengraphImage() {
                 display: 'flex',
                 alignItems: 'center',
                 gap: 30,
-                marginTop: 22,
-                padding: 26,
+                marginTop: 18,
+                padding: 24,
                 borderRadius: 14,
                 background: '#9b2318',
                 color: '#ffffff',
@@ -129,14 +136,14 @@ export default async function OpengraphImage() {
             >
               {track.albumArt ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={track.albumArt} width={230} height={230} style={{ borderRadius: 8 }} />
+                <img src={track.albumArt} width={220} height={220} style={{ borderRadius: 8 }} />
               ) : (
-                <div style={{ display: 'flex', width: 230, height: 230, borderRadius: 8, background: '#5a1410' }} />
+                <div style={{ display: 'flex', width: 220, height: 220, borderRadius: 8, background: '#5a1410' }} />
               )}
               <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
-                <div style={{ display: 'flex', fontSize: 40, fontWeight: 700 }}>{track.title}</div>
-                <div style={{ display: 'flex', fontSize: 28, color: '#f3d3cf', marginTop: 8 }}>{track.artist}</div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 26, fontSize: 22, color: '#7ef0a7' }}>
+                <div style={{ display: 'flex', fontSize: 52, fontWeight: 700 }}>{track.title}</div>
+                <div style={{ display: 'flex', fontSize: 36, color: '#f3d3cf', marginTop: 4 }}>{track.artist}</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 18, fontSize: 30, color: '#7ef0a7' }}>
                   <div style={{ display: 'flex', width: 12, height: 12, borderRadius: 6, background: '#7ef0a7' }} />
                   {isPlaying ? 'Live on Spotify' : 'Last played on Spotify'}
                 </div>
@@ -144,18 +151,18 @@ export default async function OpengraphImage() {
             </div>
           )}
 
-          <div style={{ display: 'flex', marginTop: 36, fontSize: 40, fontWeight: 700, color: '#1d1a12' }}>Explore</div>
+          <div style={{ display: 'flex', marginTop: 30, fontSize: 48, fontWeight: 700, color: '#1d1a12' }}>Explore</div>
           {links.map((l) => (
-            <div key={l} style={{ display: 'flex', marginTop: 10, fontSize: 30, color: blue }}>{l}</div>
+            <div key={l} style={{ display: 'flex', marginTop: 0, fontSize: 40, color: blue }}>{l}</div>
           ))}
 
-          <div style={{ display: 'flex', marginTop: 36, fontSize: 40, fontWeight: 700, color: '#1d1a12' }}>Connect</div>
+          <div style={{ display: 'flex', marginTop: 22, fontSize: 48, fontWeight: 700, color: '#1d1a12' }}>Connect</div>
           {connect.map((l) => (
-            <div key={l} style={{ display: 'flex', marginTop: 10, fontSize: 30, color: blue }}>{l}</div>
+            <div key={l} style={{ display: 'flex', marginTop: 0, fontSize: 40, color: blue }}>{l}</div>
           ))}
         </div>
       </div>
     ),
-    size,
+    { ...size, fonts },
   );
 }
