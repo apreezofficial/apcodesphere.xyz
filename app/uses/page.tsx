@@ -22,7 +22,7 @@ const hardware = [
   {
     id: "3",
     name: "iPhone 15 Plus",
-    details: "Content Creation · Photography & Video capture",
+    details: "Testing iOS apps · Setup upgrade and photography",
     type: "Media Engine"
   },
 ];

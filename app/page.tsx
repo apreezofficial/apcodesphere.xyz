@@ -60,16 +60,6 @@ export default function Home() {
             </li>
             <li>
               <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 hover:underline dark:text-blue-400"
-              >
-                YouTube
-              </a>
-            </li>
-            <li>
-              <a
                 href="https://x.com/exdeveloper__"
                 target="_blank"
                 rel="noopener noreferrer"
