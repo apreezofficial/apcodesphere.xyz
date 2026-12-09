@@ -185,9 +185,9 @@ function Entry({ domain, url, description, tilt }: { domain: string; url: string
 
 export default function MyXyzs() {
   return (
-    <div className={`paper-body ${hand.className}`}>
+    <>
       <style dangerouslySetInnerHTML={{ __html: css }} />
-      <main className="paper-sheet">
+      <main>
         <span className="paper-tape" aria-hidden="true" />
         <Link href="/" className="paper-back">← back home</Link>
         <h1 className="paper-title">
@@ -211,6 +211,6 @@ export default function MyXyzs() {
           <Entry key={s.domain} domain={s.domain} url={s.url} description={s.description} tilt={i % 2 === 0 ? 0.7 : -0.6} />
         ))}
       </main>
-    </div>
+    </>
   );
 }
