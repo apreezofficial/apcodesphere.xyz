@@ -10,7 +10,6 @@ export const size = { width: 1186, height: 1546 };
 export const contentType = 'image/png';
 
 const links = ['About Me', 'Experience', 'Few of My Works', 'Bucket Lists', 'Uses', "My .xyz's"];
-const connect = ['GitHub', 'YouTube', 'Proforms'];
 const LINE_GAP = 32;
 const LINE_COUNT = 43;
 
@@ -93,7 +92,7 @@ export default async function OpengraphImage() {
               background: '#fffdf5',
               border: '2px solid #2a2418',
               borderRadius: 6,
-              fontSize: 40,
+              fontSize: 34,
               fontWeight: 700,
               color: ink,
             }}
@@ -106,7 +105,7 @@ export default async function OpengraphImage() {
         <div
           style={{
             position: 'absolute',
-            top: 230,
+            top: 210,
             left: 164,
             right: 164,
             display: 'flex',
@@ -114,10 +113,10 @@ export default async function OpengraphImage() {
             color: ink,
           }}
         >
-          <div style={{ display: 'flex', fontSize: 92, fontWeight: 700, color: '#1d1a12' }}>Precious Adedokun</div>
+          <div style={{ display: 'flex', fontSize: 78, fontWeight: 700, color: '#1d1a12' }}>Precious Adedokun</div>
 
-          <div style={{ display: 'flex', marginTop: 34, fontSize: 48, fontWeight: 700, color: '#1d1a12' }}>Now Listening</div>
-          <div style={{ display: 'flex', marginTop: 2, fontSize: 34, color: '#5a5242' }}>
+          <div style={{ display: 'flex', marginTop: 30, fontSize: 40, fontWeight: 700, color: '#1d1a12' }}>Now Listening</div>
+          <div style={{ display: 'flex', marginTop: 2, fontSize: 28, color: '#5a5242' }}>
             {isPlaying ? 'Right now I am listening to' : track ? 'Last I listened to' : "I'm not listening to anything right now."}
           </div>
 
@@ -136,14 +135,14 @@ export default async function OpengraphImage() {
             >
               {track.albumArt ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={track.albumArt} width={220} height={220} style={{ borderRadius: 8 }} />
+                <img src={track.albumArt} width={180} height={180} style={{ borderRadius: 8 }} />
               ) : (
-                <div style={{ display: 'flex', width: 220, height: 220, borderRadius: 8, background: '#5a1410' }} />
+                <div style={{ display: 'flex', width: 180, height: 180, borderRadius: 8, background: '#5a1410' }} />
               )}
               <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
-                <div style={{ display: 'flex', fontSize: 52, fontWeight: 700 }}>{track.title}</div>
-                <div style={{ display: 'flex', fontSize: 36, color: '#f3d3cf', marginTop: 4 }}>{track.artist}</div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 18, fontSize: 30, color: '#7ef0a7' }}>
+                <div style={{ display: 'flex', fontSize: 44, fontWeight: 700 }}>{track.title}</div>
+                <div style={{ display: 'flex', fontSize: 30, color: '#f3d3cf', marginTop: 4 }}>{track.artist}</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 16, fontSize: 24, color: '#7ef0a7' }}>
                   <div style={{ display: 'flex', width: 12, height: 12, borderRadius: 6, background: '#7ef0a7' }} />
                   {isPlaying ? 'Live on Spotify' : 'Last played on Spotify'}
                 </div>
@@ -151,14 +150,9 @@ export default async function OpengraphImage() {
             </div>
           )}
 
-          <div style={{ display: 'flex', marginTop: 30, fontSize: 48, fontWeight: 700, color: '#1d1a12' }}>Explore</div>
+          <div style={{ display: 'flex', marginTop: 26, fontSize: 40, fontWeight: 700, color: '#1d1a12' }}>Explore</div>
           {links.map((l) => (
-            <div key={l} style={{ display: 'flex', marginTop: 0, fontSize: 40, color: blue }}>{l}</div>
-          ))}
-
-          <div style={{ display: 'flex', marginTop: 22, fontSize: 48, fontWeight: 700, color: '#1d1a12' }}>Connect</div>
-          {connect.map((l) => (
-            <div key={l} style={{ display: 'flex', marginTop: 0, fontSize: 40, color: blue }}>{l}</div>
+            <div key={l} style={{ display: 'flex', marginTop: 0, fontSize: 32, color: blue }}>{l}</div>
           ))}
         </div>
       </div>

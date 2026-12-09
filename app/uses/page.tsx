@@ -2,6 +2,12 @@ import Link from 'next/link';
 
 const hardware = [
   {
+    id: "0",
+    name: "MacBook Air M1",
+    details: "Apple silicon · 512GB SSD",
+    type: "Main Machine"
+  },
+  {
     id: "1",
     name: "HP ProBook x360 440 G1",
     details: "Intel Core i5-8250U · 8GB RAM · 64-bit · 10-point touch",
