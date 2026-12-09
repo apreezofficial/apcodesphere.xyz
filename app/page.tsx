@@ -6,11 +6,11 @@ export default function Home() {
     <main className="max-w-2xl mx-auto px-5 py-16">
       <h1 className="text-3xl font-bold mb-10">Precious Adedokun</h1>
       <div className="space-y-8">
-        <section>
+        <section className="scatter scatter-1">
           <h2 className="text-xl font-semibold mb-4">Now Listening</h2>
           <NowListening />
         </section>
-        <section>
+        <section className="scatter scatter-2">
           <h2 className="text-xl font-semibold mb-4">Explore</h2>
           <ul className="space-y-4">
             <li>
@@ -45,7 +45,7 @@ export default function Home() {
             </li>
           </ul>
         </section>
-        <section>
+        <section className="scatter scatter-3">
           <h2 className="text-xl font-semibold mb-4">Connect</h2>
           <ul className="space-y-4">
             <li>

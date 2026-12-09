@@ -173,3 +173,14 @@ html[data-mode="plain"] .paper-sheet .text-gray-600 { color: #4b5563; }
   .edge-spot { display: none; }
 }
 
+
+/* Scattered sections: each block sits at its own angle and offset, like notes stuck on a page. */
+.scatter { transform-origin: 0 0; }
+.scatter-1 { transform: rotate(-1.4deg) translateX(14px); }
+.scatter-2 { transform: rotate(0.9deg) translateX(-10px); margin-left: 40px; }
+.scatter-3 { transform: rotate(-0.6deg) translateX(22px); margin-top: 18px; }
+@media (max-width: 600px) {
+  .scatter-1 { transform: rotate(-0.8deg) translateX(6px); }
+  .scatter-2 { transform: rotate(0.5deg) translateX(-4px); margin-left: 18px; }
+  .scatter-3 { transform: rotate(-0.4deg) translateX(8px); margin-top: 12px; }
+}
