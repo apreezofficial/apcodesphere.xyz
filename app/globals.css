@@ -184,3 +184,16 @@ html[data-mode="plain"] .paper-sheet .text-gray-600 { color: #4b5563; }
   .scatter-2 { transform: rotate(0.5deg) translateX(-4px); margin-left: 18px; }
   .scatter-3 { transform: rotate(-0.4deg) translateX(8px); margin-top: 12px; }
 }
+
+/* The Spotify embed sits off-square, like a sticker stuck on the sheet. */
+.spotify-scatter {
+  display: block;
+  transform: rotate(-2.2deg) translate(12px, 6px);
+  box-shadow: 4px 8px 0 rgba(42, 36, 24, 0.18);
+  margin: 10px 0 18px 14px;
+  width: calc(100% - 22px) !important;
+}
+@media (max-width: 600px) {
+  .spotify-scatter { transform: rotate(-1.2deg) translate(6px, 4px); margin-left: 6px; width: calc(100% - 10px) !important; }
+}
+html[data-mode="plain"] .spotify-scatter { transform: none; box-shadow: none; margin: 0 0 16px; width: 100% !important; }

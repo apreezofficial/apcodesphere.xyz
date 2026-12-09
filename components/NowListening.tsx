@@ -37,6 +37,7 @@ export function NowListening() {
         {isPlaying ? 'Right now I am listening to' : 'Last I listened to'}
       </p>
       <iframe
+        className="spotify-scatter"
         key={track.id}
         title={`Spotify player: ${track.title}`}
         src={`https://open.spotify.com/embed/track/${encodeURIComponent(track.id)}?utm_source=generator`}
