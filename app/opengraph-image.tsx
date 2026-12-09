@@ -6,12 +6,12 @@ import { getNowPlaying } from '@/lib/spotify';
 export const dynamic = 'force-dynamic'; // fetch live, never a stale track
 export const alt = 'Precious Adedokun';
 // Portrait, to match the main page exactly.
-export const size = { width: 1186, height: 1546 };
+export const size = { width: 1186, height: 1180 };
 export const contentType = 'image/png';
 
 const links = ['About Me', 'Experience', 'Few of My Works', 'Bucket Lists', 'Uses', "My .xyz's"];
 const LINE_GAP = 32;
-const LINE_COUNT = 43;
+const LINE_COUNT = 32;
 
 async function loadFonts() {
   const dir = join(process.cwd(), 'public', 'fonts');

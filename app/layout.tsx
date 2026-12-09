@@ -9,13 +9,13 @@ const hand = Caveat({ subsets: ["latin"], weight: ["400", "600", "700"], variabl
 export const metadata: Metadata = {
   metadataBase: new URL("https://apcodesphere.xyz"),
   title: "Precious Adedokun",
-  description: "Portfolio of Precious Adedokun",
+  description: "Chronicles and letterings from an exdeveloper. x.com/exdeveloper__",
   icons: {
     icon: "https://www.preciousadedokun.com.ng/icon.png",
   },
   openGraph: {
     title: "Precious Adedokun",
-    description: "Portfolio of Precious Adedokun",
+    description: "Chronicles and letterings from an exdeveloper. x.com/exdeveloper__",
   },
 };
 
