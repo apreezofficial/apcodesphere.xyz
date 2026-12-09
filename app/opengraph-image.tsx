@@ -3,13 +3,16 @@ import { getNowPlaying } from '@/lib/spotify';
 
 export const dynamic = 'force-dynamic'; // fetch live, never a stale track
 export const alt = 'Precious Adedokun';
-export const size = { width: 1200, height: 630 };
+// Portrait, to match the main page exactly.
+export const size = { width: 1186, height: 1546 };
 export const contentType = 'image/png';
 
 const links = ['About Me', 'Experience', 'Few of My Works', 'Bucket Lists', 'Uses', "My .xyz's"];
 const connect = ['GitHub', 'YouTube', 'Proforms'];
+const LINE_GAP = 32;
+const LINE_COUNT = 46;
 
-/** Share image drawn from code, mirroring the main page: sticky note, live player card, and the links. */
+/** Share image: the main page as a portrait sheet, with the track playing right now. */
 export default async function OpengraphImage() {
   let track: Awaited<ReturnType<typeof getNowPlaying>>['track'] = null;
   let isPlaying = false;
@@ -28,113 +31,128 @@ export default async function OpengraphImage() {
     (
       <div
         style={{
+          position: 'relative',
           width: '100%',
           height: '100%',
           display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
           background: '#e6dcc6',
           fontFamily: 'sans-serif',
         }}
       >
+        {/* Notebook sheet */}
         <div
           style={{
-            position: 'relative',
+            position: 'absolute',
+            top: 64,
+            bottom: 64,
+            left: 76,
+            right: 76,
             display: 'flex',
-            flexDirection: 'column',
-            width: 1080,
-            height: 560,
-            padding: '40px 56px',
             background: '#f7f1e1',
-            color: ink,
-            boxShadow: '0 12px 30px rgba(60,40,10,0.35)',
-            border: '1px solid rgba(90,70,40,0.25)',
-            overflow: 'hidden',
+            boxShadow: '0 12px 30px rgba(60,40,10,0.3)',
           }}
-        >
-          {/* Sticky note, centred at the top, as on the page */}
+        />
+        {/* Ruled lines and red margin */}
+        {Array.from({ length: LINE_COUNT }).map((_, i) => (
           <div
+            key={`line-${i}`}
             style={{
               position: 'absolute',
-              top: 18,
-              left: 0,
-              right: 0,
+              top: 96 + i * LINE_GAP,
+              left: 82,
+              right: 82,
+              height: 2,
+              background: 'rgba(90,120,170,0.25)',
+            }}
+          />
+        ))}
+        <div style={{ position: 'absolute', top: 64, bottom: 64, left: 124, width: 2, background: 'rgba(200,70,70,0.4)' }} />
+
+        {/* Sticky note */}
+        <div
+          style={{
+            position: 'absolute',
+            top: 100,
+            left: 0,
+            right: 0,
+            display: 'flex',
+            justifyContent: 'center',
+          }}
+        >
+          <div
+            style={{
               display: 'flex',
-              justifyContent: 'center',
+              transform: 'rotate(-1deg)',
+              padding: '18px 26px',
+              background: '#fffdf5',
+              border: '2px solid #2a2418',
+              borderRadius: 6,
+              fontSize: 30,
+              color: ink,
             }}
           >
-            <div
-              style={{
-                display: 'flex',
-                padding: '10px 18px',
-                background: '#fffdf5',
-                border: '1.5px solid #2a2418',
-                borderRadius: 6,
-                fontSize: 22,
-                color: ink,
-              }}
-            >
-              This site can be messy as sh*t, and you still visit.
-            </div>
+            This site can be messy as sh*t, and you still visit.
           </div>
+        </div>
 
-          <div style={{ display: 'flex', marginTop: 56, fontSize: 52, fontWeight: 700, color: '#1d1a12' }}>Precious Adedokun</div>
+        {/* Page content */}
+        <div
+          style={{
+            position: 'absolute',
+            top: 236,
+            left: 164,
+            right: 164,
+            display: 'flex',
+            flexDirection: 'column',
+            color: ink,
+          }}
+        >
+          <div style={{ display: 'flex', fontSize: 72, fontWeight: 700, color: '#1d1a12' }}>Precious Adedokun</div>
 
-          <div style={{ display: 'flex', marginTop: 16, fontSize: 22, fontWeight: 700, color: '#1d1a12' }}>Now Listening</div>
-          <div style={{ display: 'flex', fontSize: 18, color: '#5a5242', marginTop: 4 }}>
+          <div style={{ display: 'flex', marginTop: 44, fontSize: 36, fontWeight: 700, color: '#1d1a12' }}>Now Listening</div>
+          <div style={{ display: 'flex', marginTop: 8, fontSize: 26, color: '#5a5242' }}>
             {isPlaying ? 'Right now I am listening to' : track ? 'Last I listened to' : "I'm not listening to anything right now."}
           </div>
 
-          <div style={{ display: 'flex', marginTop: 12, gap: 44 }}>
-            {/* Player card, like the Spotify embed on the page */}
-            <div style={{ display: 'flex', flexDirection: 'column', width: 470 }}>
-              {track ? (
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 22,
-                    padding: 18,
-                    borderRadius: 12,
-                    background: '#9b2318',
-                    color: '#ffffff',
-                  }}
-                >
-                  {track.albumArt ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={track.albumArt} width={120} height={120} style={{ borderRadius: 6 }} />
-                  ) : (
-                    <div style={{ display: 'flex', width: 120, height: 120, borderRadius: 6, background: '#5a1410' }} />
-                  )}
-                  <div style={{ display: 'flex', flexDirection: 'column' }}>
-                    <div style={{ display: 'flex', fontSize: 28, fontWeight: 700 }}>{track.title}</div>
-                    <div style={{ display: 'flex', fontSize: 22, color: '#f3d3cf', marginTop: 6 }}>{track.artist}</div>
-                    {isPlaying && (
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 18, color: '#7ef0a7', marginTop: 14 }}><div style={{ display: 'flex', width: 10, height: 10, borderRadius: 5, background: '#7ef0a7' }} />Live on Spotify</div>
-                    )}
-                  </div>
-                </div>
+          {track && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 30,
+                marginTop: 22,
+                padding: 26,
+                borderRadius: 14,
+                background: '#9b2318',
+                color: '#ffffff',
+              }}
+            >
+              {track.albumArt ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={track.albumArt} width={230} height={230} style={{ borderRadius: 8 }} />
               ) : (
-                <div style={{ display: 'flex', fontSize: 22, color: '#5a5242' }}>Nothing playing right now.</div>
+                <div style={{ display: 'flex', width: 230, height: 230, borderRadius: 8, background: '#5a1410' }} />
               )}
+              <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
+                <div style={{ display: 'flex', fontSize: 40, fontWeight: 700 }}>{track.title}</div>
+                <div style={{ display: 'flex', fontSize: 28, color: '#f3d3cf', marginTop: 8 }}>{track.artist}</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 26, fontSize: 22, color: '#7ef0a7' }}>
+                  <div style={{ display: 'flex', width: 12, height: 12, borderRadius: 6, background: '#7ef0a7' }} />
+                  {isPlaying ? 'Live on Spotify' : 'Last played on Spotify'}
+                </div>
+              </div>
             </div>
+          )}
 
-            <div style={{ display: 'flex', flexDirection: 'column', width: 220 }}>
-              <div style={{ display: 'flex', fontSize: 22, fontWeight: 700, color: '#1d1a12' }}>Explore</div>
-              {links.map((l) => (
-                <div key={l} style={{ display: 'flex', fontSize: 20, color: blue, marginTop: 6 }}>{l}</div>
-              ))}
-            </div>
+          <div style={{ display: 'flex', marginTop: 36, fontSize: 40, fontWeight: 700, color: '#1d1a12' }}>Explore</div>
+          {links.map((l) => (
+            <div key={l} style={{ display: 'flex', marginTop: 10, fontSize: 30, color: blue }}>{l}</div>
+          ))}
 
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <div style={{ display: 'flex', fontSize: 22, fontWeight: 700, color: '#1d1a12' }}>Connect</div>
-              {connect.map((l) => (
-                <div key={l} style={{ display: 'flex', fontSize: 20, color: blue, marginTop: 6 }}>{l}</div>
-              ))}
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', marginTop: 'auto', fontSize: 18, color: '#5a5242' }}>apcodesphere.xyz</div>
+          <div style={{ display: 'flex', marginTop: 36, fontSize: 40, fontWeight: 700, color: '#1d1a12' }}>Connect</div>
+          {connect.map((l) => (
+            <div key={l} style={{ display: 'flex', marginTop: 10, fontSize: 30, color: blue }}>{l}</div>
+          ))}
         </div>
       </div>
     ),
