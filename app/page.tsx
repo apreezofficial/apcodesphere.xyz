@@ -70,12 +70,12 @@ export default function Home() {
             </li>
             <li>
               <a
-                href="https://voieforms.com"
+                href="https://voieform.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-600 hover:underline dark:text-blue-400"
               >
-                voieforms
+                voieform
               </a>
             </li>
           </ul>
