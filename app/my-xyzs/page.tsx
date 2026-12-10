@@ -5,6 +5,11 @@ const hand = Caveat({ subsets: ['latin'], weight: ['400', '600', '700'] });
 
 const subdomains = [
   {
+    domain: 'bgremoved.apcodesphere.xyz',
+    url: 'https://bgremoved.apcodesphere.xyz',
+    description: 'Removes image backgrounds, and lets you tweak a lot.',
+  },
+  {
     domain: 'zeroth.apcodesphere.xyz',
     url: 'https://zeroth.apcodesphere.xyz',
     description: 'Open source, fully offline AI. An SDK is available too.',
