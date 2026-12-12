@@ -38,7 +38,7 @@ export default function OpenSourceList({ apps }: { apps: App[] }) {
         {sorted.map((app) => (
           <li key={app.name} className="border-l-4 border-blue-600 pl-4">
             <a
-              href={app.link}
+              href={`https://github.com/apreezofficial/${app.name}`}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-blue-600 hover:underline dark:text-blue-400"
@@ -47,14 +47,16 @@ export default function OpenSourceList({ apps }: { apps: App[] }) {
             </a>
             <p className="text-sm text-gray-500 dark:text-gray-400">{app.date}</p>
             <p className="mt-1 text-gray-700 dark:text-gray-300">{app.gist}</p>
-            <a
-              href={app.gistUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-blue-600 hover:underline dark:text-blue-400"
-            >
-              Read the gist
-            </a>
+            {!app.link.includes('github.com') && (
+              <a
+                href={app.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-blue-600 hover:underline dark:text-blue-400"
+              >
+                Visit
+              </a>
+            )}
           </li>
         ))}
       </ul>
